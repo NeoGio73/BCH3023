@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Drawer 9</title>
+<meta name="description" content="Drawer 9 is a first-person horror game for biochemistry (BCH 3023). You are the new night attendant at a county morgue. Each drawer asks a biochemistry question, and something is knocking in the last one. Four rounds: potassium and the sodium-potassium pump, rigor mortis and ATP; lactate, NAD⁺ and blood pH, fats and soap, decarboxylation, D-aspartate in teeth; hemoglobin and its spectrum; and the last drawer. No demons, no gore, and nobody dies while you play.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Kalam&family=Oswald:wght@600&family=Special+Elite&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
+<style>
+:root { color-scheme: dark; --ink: #e9ece5; --dim: #a7b0a7; --deck: #0a0d0c; --line: #35403b; --edge: #5f6f67; --amber: #f2ab3e; --wrong: #ff8f7a; --right: #9fe0b4; --type: "Special Elite", "Courier New", monospace; }
+* { box-sizing: border-box; min-width: 0; }
+html, body { margin: 0; height: 100%; background: #000; color: var(--ink); font: 16px/1.45 "Atkinson Hyperlegible", system-ui, sans-serif; overflow: hidden; overscroll-behavior: none; }
+button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+#game { position: fixed; inset: 0; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); padding-top: env(safe-area-inset-top); }
+#stage { position: relative; grid-area: 1 / 1; overflow: hidden; background: #000; touch-action: none; }
+canvas#view { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+#black { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; display: grid; place-items: center; }
+#black p { margin: 0; font: 400 clamp(24px, 5vw, 40px)/1.2 var(--type); color: #d9ddd4; text-align: center; padding: 0 20px; }
+#time { position: absolute; left: 18px; top: 14px; margin: 0; font: 400 19px/1 var(--type); color: #c9cfc6; text-shadow: 0 0 6px #000, 0 0 2px #000; }
+#deck { position: relative; z-index: 2; grid-area: 1 / 1; align-self: end; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px 18px; align-items: end; padding: 14px 18px calc(16px + env(safe-area-inset-bottom)); pointer-events: none; }
+#deck > * { pointer-events: auto; }
+#caption { grid-column: 1; justify-self: center; max-width: 34em; min-height: 1.5em; padding: 6px 14px; font-size: 18px; text-align: center; background: rgba(0,0,0,.66); opacity: 0; transition: opacity .35s; pointer-events: none !important; }
+#caption.on { opacity: 1; }
+#keys { grid-column: 1; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+#keys button { min-height: 46px; padding: 0 18px; background: rgba(10,13,12,.84); border: 1px solid var(--edge); border-radius: 3px; }
+#keys #walk { min-width: 112px; font-weight: 700; } #keys #walk[aria-pressed=true] { background: #d7ddd2; border-color: #d7ddd2; color: #101412; }
+#keys #act { background: var(--amber); border-color: var(--amber); color: #1b1004; font-weight: 700; }
+#keys button:disabled { opacity: .36; cursor: default; }
+#goal { color: #c3cac1; font-size: 15px; padding-left: 6px; text-shadow: 0 0 4px #000, 0 0 2px #000; }
+/* the potassium meter */
+#meter { grid-column: 2; grid-row: 1 / span 2; width: 238px; padding: 14px 14px 12px; background: #1d2422; border: 1px solid #4b5752; border-radius: 12px 12px 6px 6px; box-shadow: 0 10px 40px rgba(0,0,0,.6), inset 0 1px 0 #3d4844; }
+#lcd { background: #9fb39a; color: #14201a; border-radius: 4px; padding: 8px 12px 9px; box-shadow: inset 0 2px 7px rgba(0,0,0,.5); font-family: ui-monospace, Menlo, Consolas, monospace; }
+#lcd span { display: block; font-size: 13px; } #lcd b { display: block; font-size: 32px; line-height: 1.15; letter-spacing: -.02em; font-variant-numeric: tabular-nums; } #lcd small { font-size: 16px; font-weight: 400; letter-spacing: 0; }
+#meter p { margin: 8px 0 0; font-size: 13px; color: var(--dim); }
+#mRead { display: block; } #spec svg { display: block; width: 100%; } #spec path { stroke: #14201a; stroke-width: 1.4; fill: none; } #spec rect { fill: #14201a; } #spec text { fill: #14201a; font: 12px ui-monospace, Menlo, Consolas, monospace; text-anchor: middle; } #spec .ghost { stroke-width: 1; opacity: .34; } #spec .line { stroke-width: 1.8; } #spec .pin { stroke-width: 1; stroke-dasharray: 2 3; opacity: .7; } #spec .big { font-size: 15px; font-weight: 700; }
+#choices { display: flex; gap: 8px; flex-wrap: wrap; } #keys #choices button { background: var(--amber); border-color: var(--amber); color: #1b1004; font-weight: 700; }
+/* a question */
+#ask { grid-area: 1 / 1; place-self: start end; width: min(480px, 46vw); max-height: calc(100% - 28px); overflow: auto; margin: 14px 18px; padding: 18px 20px 20px; background: rgba(10,13,12,.95); border: 1px solid var(--edge); z-index: 4; }
+#ask h2, .box h2 { margin: 0 0 8px; font: 400 21px/1.2 var(--type); color: #cfe0d4; }
+#ask p { margin: 0 0 12px; }
+#opts { display: grid; gap: 8px; }
+#opts button { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 9px 14px; text-align: left; background: #161c1a; border: 1px solid var(--edge); border-radius: 3px; font-size: 17px; line-height: 1.3; }
+@media (hover: hover) { #opts button:hover:not(:disabled) { border-color: #d7ddd2; } }
+#opts button:disabled { cursor: default; color: var(--dim); } #opts button.no { text-decoration: line-through; text-decoration-color: var(--wrong); } #opts button.yes { border-color: var(--right); color: #fff; background: #14241b; }
+#opts.joints button { justify-content: space-between; } #opts.joints b { font-weight: 400; color: var(--right); text-align: right; }
+#hint { margin: 0 0 12px; font-size: 15px; } #hint summary { min-height: 32px; display: flex; align-items: center; cursor: pointer; color: #b9d2c3; text-decoration: underline; text-underline-offset: 3px; } #hint p { margin: 2px 0 0; }
+#say { margin: 12px 0 0 !important; padding-left: 12px; border-left: 3px solid var(--wrong); } #say.yes { border-color: var(--right); }
+.eq { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 9px; margin-top: 12px; font-size: 17px; } .eq i { font-style: normal; color: var(--dim); } .eq b { font-weight: 700; } .fr { display: inline-grid; text-align: center; line-height: 1.25; } .fr > span { padding: 2px 6px; } .fr > span:first-child { border-bottom: 1.5px solid var(--ink); } .eq s { text-decoration: line-through; text-decoration-color: var(--amber); text-decoration-thickness: 2px; }
+#go { width: 100%; min-height: 48px; margin-top: 14px; background: var(--amber); color: #1b1004; border: 0; border-radius: 3px; font-weight: 700; }
+/* a strip of paper from the analyzer, or what the screen of an instrument shows */
+#slip { margin: 0 0 14px; } #slip > span { display: block; width: 15.5em; padding: 1px 14px; min-height: 1.45em; background: #efece0; color: #26263c; font: 700 15px/1.45 "Courier New", ui-monospace, monospace; white-space: pre; } #slip > span:first-child { padding-top: 10px; } #slip > span:last-child { padding-bottom: 12px; }
+#credit { border-left: 3px solid #3f7d55; padding: 2px 0 2px 13px; margin: 18px 0 2px; } #credit p { margin: 0 0 7px; } #credit h2 { margin: 0 0 7px; } #credit label { display: block; margin: 0 0 7px; font-size: 15px; } .ask-user { display: flex; flex-wrap: wrap; gap: 8px; } .ask-user input { flex: 1 1 11em; min-width: 0; font: inherit; padding: 8px 10px; border: 1px solid rgba(20,20,18,.3); border-radius: 5px; background: rgba(255,255,255,.6); color: inherit; } #userSay { color: #9a2f22; font-size: 15px; } #codeVal { font: 700 clamp(25px, 8vw, 33px)/1.15 ui-monospace, Menlo, Consolas, monospace; letter-spacing: .04em; user-select: all; -webkit-user-select: all; white-space: nowrap; margin: 2px 0 9px; }
+		.signs { border-collapse: collapse; margin: 12px 0 2px; font-size: 15px; width: 100%; max-width: 360px; } .signs caption { text-align: left; font-size: 13px; color: var(--dim); padding-bottom: 5px; } .signs th, .signs td { border-bottom: 1px solid rgba(20,20,18,.18); padding: 5px 9px 5px 0; text-align: left; font-weight: 400; } .signs thead th { font-weight: 700; font-size: 13px; } .signs tbody th { font-weight: 700; }
+		.spec { max-width: 340px; background: #9fb39a; border-radius: 4px; padding: 8px 8px 4px; box-shadow: inset 0 2px 7px rgba(0,0,0,.5); } .spec svg { display: block; width: 100%; } .spec path { stroke: #14201a; stroke-width: 1.2; fill: none; } .spec rect { fill: #14201a; } .spec .ghost { stroke-width: .9; opacity: .34; } .spec .line { stroke-width: 1.6; } .spec .pin { stroke-width: .9; stroke-dasharray: 2 3; opacity: .7; } .spec text { fill: #14201a; font: 11px ui-monospace, Menlo, Consolas, monospace; text-anchor: middle; } .spec .big { font-size: 14px; font-weight: 700; } .eq sup { font-size: .72em; line-height: 0; }
+/* the note from the day shift */
+#ask.note { background: #efe7d2; color: #24242c; border-color: #fff; } #ask.note h2 { color: #7b1d14; } #ask.note .hand { font: 400 19px/1.45 Kalam, "Segoe Print", cursive; color: #22336e; }
+.sheet { position: fixed; inset: 0; z-index: 8; overflow: auto; display: flex; padding: 20px 16px calc(24px + env(safe-area-inset-bottom)); }
+#title { justify-content: flex-end; } #title .col { margin: auto 4vw auto auto; } .col { margin: auto; width: min(500px, 100%); }
+#pause, #end { background: rgba(0,0,0,.72); }
+h1 { margin: 0; font: 400 clamp(46px, 7vw, 76px)/.95 var(--type); color: #f1f3ec; letter-spacing: -.02em; text-shadow: 0 2px 24px #000; } .sub { margin: 4px 0 12px; color: #c9d1c8; text-shadow: 0 0 8px #000; }
+.box { background: rgba(10,13,12,.90); border: 1px solid var(--line); padding: 18px 20px 20px; }
+.box p { margin: 0 0 12px; } .box h2 { margin-top: 18px; } .box h2:first-child { margin-top: 0; } .box ul { margin: 0 0 12px; padding-left: 20px; } .box li { margin: 5px 0; } .box a { color: #b9e0c8; }
+.tog { display: flex; gap: 10px; align-items: center; min-height: 40px; cursor: pointer; } .tog input { width: 20px; height: 20px; accent-color: var(--amber); flex: none; }
+.gfx { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 12px; align-items: center; margin: 10px 0 2px; } .gfx p { grid-column: 1 / -1; margin: 0; font-size: 14px; color: var(--dim); font-variant-numeric: tabular-nums; }
+.tiers { display: flex; flex-wrap: wrap; gap: 6px; } .tiers button { min-height: 40px; padding: 0 11px; background: #161c1a; border: 1px solid var(--edge); border-radius: 3px; font-size: 15px; } .tiers button[aria-pressed=true] { background: #d7ddd2; border-color: #d7ddd2; color: #101412; font-weight: 700; } .tiers button.now { border-color: #d7ddd2; }
+.big { width: 100%; min-height: 54px; margin-top: 12px; font-size: 18px; font-weight: 700; background: var(--amber); color: #1b1004; border: 0; border-radius: 3px; } .big:disabled { background: #57503f; color: #cfc8b8; } .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } .pair .big { font-size: 17px; padding: 0 8px; }
+.quiet { width: 100%; min-height: 46px; margin-top: 8px; background: transparent; border: 1px solid var(--edge); border-radius: 3px; }
+.credits summary { cursor: pointer; min-height: 32px; } .credits p { margin: 6px 0 0; overflow-wrap: anywhere; } .fine { color: var(--dim); font-size: 14px; margin: 10px 0 0 !important; }
+.sheetrow { display: grid; grid-template-columns: 3.1em minmax(0, 1fr); gap: 2px 8px; padding: 8px 0; border-top: 1px solid var(--line); } .sheetrow > b { font: 400 26px/1 var(--type); min-width: 0; overflow-wrap: anywhere; } .sheetrow > b:not(:only-child) { white-space: nowrap; } .sheetrow span { display: block; color: var(--dim); font-size: 15px; }
+@media (orientation: portrait), (max-width: 700px) {
+	#game { grid-template: minmax(0, 1fr) auto / minmax(0, 1fr); background: var(--deck); }
+	#deck { grid-area: 2 / 1; grid-template-columns: minmax(0, 1fr); padding: 10px 14px calc(14px + env(safe-area-inset-bottom)); gap: 10px; }
+	#caption { grid-column: 1; grid-row: 1; background: none; min-height: 3.1em; padding: 0 2px; display: flex; align-items: center; font-size: 17px; }
+	#meter { position: absolute; right: 12px; bottom: calc(100% + 12px); grid-column: 1; width: 208px; } #lcd b { font-size: 27px; }
+	#keys { grid-row: 2; } #keys button { min-height: 52px; padding: 0 14px; } #keys #walk { flex: 1 1 96px; min-width: 0; } #keys #act { flex: 2 1 170px; } #goal { order: -1; flex: 1 1 100%; padding: 0; min-height: 22px; }
+	#ask { grid-area: 1 / 1 / 3 / 2; place-self: end stretch; width: auto; margin: 0; border-width: 1px 0 0; max-height: 70%; padding: 16px 16px calc(18px + env(safe-area-inset-bottom)); background: #0a0d0c; }
+	#title { background: linear-gradient(transparent 13vh, rgba(0,0,0,.74) 22vh); } #title .col { margin: auto auto 0; padding-top: 17vh; } #title .box p { margin-bottom: 9px; } #title .box { padding: 14px 16px 14px; } #time { left: 14px; top: 12px; }
+}
+@media (max-height: 520px) and (orientation: landscape) { #caption { font-size: 16px; } #goal { display: none; } #ask { width: min(500px, 56vw); margin: 6px 10px; padding: 12px 16px; } #opts { gap: 5px; } #opts button { min-height: 42px; } #meter { width: 190px; padding: 10px; } #meter p { display: none; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<main id="game">
+	<div id="stage">
+		<canvas id="view" tabindex="0" aria-label="First-person view of a county morgue at night"></canvas>
+		<p id="time" hidden></p>
+		<div id="black"><p id="blackText"></p></div>
+	</div>
+	<section id="deck" aria-label="Controls" hidden>
+		<p id="caption" aria-live="polite"></p>
+		<div id="meter" role="status" hidden><div id="lcd"><span id="mName"></span><b id="mRead"><span id="mVal" style="display:inline;font-size:inherit">0.0</span> <small>mmol/L K⁺</small></b><div id="spec" hidden></div></div><p id="mWhat">Potassium meter</p></div>
+		<div id="keys">
+			<button id="walk" aria-pressed="false">Walk</button>
+			<button id="act" hidden></button>
+			<div id="choices" role="group" aria-label="What to say" hidden></div>
+			<button id="menu">Pause</button>
+			<span id="goal"></span>
+		</div>
+	</section>
+	<section id="ask" role="dialog" aria-labelledby="askHead" hidden>
+		<h2 id="askHead"></h2>
+		<div id="slip" hidden></div>
+		<p id="askText"></p>
+		<details id="hint" hidden><summary>Remind me</summary><p id="hintText"></p></details>
+		<div id="opts"></div>
+		<p id="say" role="status" hidden></p>
+		<button id="go" hidden>Continue</button>
+	</section>
+</main>
+
+<section id="title" class="sheet" aria-label="Title">
+	<div class="col">
+		<h1>Drawer 9</h1>
+		<p class="sub">Biochemistry, BCH 3023 · Four rounds, one night</p>
+		<div class="box">
+			<p>It’s your first night as the attendant at the county morgue. Every two hours you read the drawers, and each number tells you how long someone has been dead. Then you get to the last one.</p>
+			<p>Dark and tense, with a few jumps. Everyone in the drawers stays covered, there’s no gore, and nobody dies while you play. If you’ve lost someone recently, you may want to skip it.</p>
+			<label class="tog"><input type="checkbox" id="oLights"> Lights-on mode: brighter, no jumps</label>
+			<label class="tog"><input type="checkbox" id="oCalm"> Reduced motion: no camera sway</label>
+			<div class="gfx"><span>Graphics</span><div class="tiers" id="tiers" role="group" aria-label="Graphics quality"></div><p id="gfx"></p></div>
+			<div class="pair"><button id="play" class="big" disabled>Opening up…</button><button id="play2" class="big" disabled>Opening up…</button><button id="play3" class="big" disabled>Opening up…</button><button id="play4" class="big" disabled>Opening up…</button></div>
+			<p class="fine" id="info">Round one is about 7 minutes, round two about 10, round three about 10, and round four about 10. Best with headphones, in the dark. The sounds that matter have captions.</p>
+		</div>
+	</div>
+</section>
+
+<section id="pause" class="sheet" aria-label="Paused" hidden>
+	<div class="col"><div class="box">
+		<h2>Paused</h2>
+		<p>Hold W or press Walk to go where the line at the bottom says. S backs up a few steps. Drag to look around, or use the arrow keys. Press E or the yellow button to use something.</p>
+		<label class="tog"><input type="checkbox" id="pLights"> Lights-on mode</label>
+		<label class="tog"><input type="checkbox" id="pCalm"> Reduced motion</label>
+		<label class="tog"><input type="checkbox" id="pMute"> Mute sound</label>
+		<div class="gfx"><span>Graphics</span><div class="tiers" id="tiersP" role="group" aria-label="Graphics quality"></div><p id="gfxP"></p></div>
+		<button id="resume" class="big">Resume</button>
+	</div></div>
+</section>
+
+<section id="end" class="sheet" aria-label="End of the round" hidden>
+	<div class="col">
+		<div class="box" id="end1">
+			<h2>10:46 p.m. End of round one</h2>
+			<div class="sheetrow"><b>2</b><div>Walter Dunn: dead about 10 h<span>7.5 mmol/L. The pump stopped, and K⁺ leaked out.</span></div></div>
+			<div class="sheetrow"><b>3</b><div>Irene Castell: a day or more<span>Rigor leaving. Myosin couldn’t let go without ATP, then proteases took the muscle apart.</span></div></div>
+			<div class="sheetrow"><b>9</b><div>Unknown, found on the beach<span>3.2 mmol/L. That can’t be right.</span></div></div>
+			<p class="miss"></p>
+			<div id="creditEnd1"></div>
+			<button id="on2" class="big">Go on to midnight</button>
+			<button id="again" class="quiet">Play round one again</button>
+			<h2>What was real</h2>
+			<ul>
+				<li>Potassium in the fluid of the eye rises after death, and it is used to estimate the time. The card’s equation comes from a 2001 study of 201 samples.</li>
+				<li>Rigor sets in when the ATP runs out. It shows first in small muscles such as the jaw, and it passes when enzymes break down the muscle’s own proteins.</li>
+				<li>Lights on a timer, trays on rollers, and a floor that isn’t level.</li>
+			</ul>
+			<h2>What was simplified</h2>
+			<ul>
+				<li>The card is a straight line. The real curve bends, and two people dead for the same time can differ by hours.</li>
+				<li>The test uses fluid from the eye. The game just says “the sample” and doesn’t show it being taken.</li>
+				<li>An arm letting go in a minute is quick. Rigor usually fades over hours.</li>
+			</ul>
+			<p class="fine">Sources: <a href="https://ojp.gov/ncjrs/virtual-library/abstracts/new-perspective-estimation-postmortem-interval-pmi-based-vitreous-k" target="_blank" rel="noopener">Muñoz 2001</a> (the card), <a href="https://doi.org/10.1016/j.forsciint.2015.07.020" target="_blank" rel="noopener">Zilg 2015</a> (the real curve), <a href="https://www.ncbi.nlm.nih.gov/books/NBK554464/" target="_blank" rel="noopener">StatPearls</a> (rigor), <a href="https://doi.org/10.1016/0300-9084%2892%2990122-u" target="_blank" rel="noopener">Koohmaraie 1992</a> (calpains), <a href="https://doi.org/10.1113/jphysiol.1947.sp004202" target="_blank" rel="noopener">Bate-Smith and Bendall 1947</a> (rigor and ATP).</p>
+			<details class="fine credits"><summary>Sound credits</summary><p>Every sound was cut and layered from public-domain (CC0) recordings on <a href="https://freesound.org" target="_blank" rel="noopener">Freesound</a>, 105 of them in the whole game. <a href="sounds/credits.html" target="_blank" rel="noopener">Who recorded them</a>.</p></details>
+		</div>
+		<div class="box" id="end2" hidden>
+			<h2>1:10 a.m. End of round two</h2>
+			<div class="sheetrow"><b>6</b><div>Thomas Hale: months, in the marsh<span>Fat to fatty acids and soap. Lysine to cadaverine, m/z 103.</span></div></div>
+			<div class="sheetrow"><b>7</b><div>Edith Voss: 68 years old<span>D/L aspartate 0.0418, from one tooth.</span></div></div>
+			<div class="sheetrow"><b>8</b><div>Daniel Okafor: about a day<span>pH 6.20, with 16 times the H⁺ of living blood.</span></div></div>
+			<div class="sheetrow"><b>9</b><div>Unknown, found on the beach<span>3.2 mmol/L again. By now it should be about 5.9 mmol/L.</span></div></div>
+			<p class="miss"></p>
+			<p>Four things aren’t explained yet: the footsteps, the person in the hallway, the wet door, and the last 17 minutes. None of them is a ghost. Round three is at 2 a.m.</p>
+			<div id="creditEnd2"></div>
+			<button id="on3" class="big">Go on to 2 a.m.</button>
+			<button id="again2" class="quiet">Play round two again</button>
+			<h2>What was real</h2>
+			<ul>
+				<li>Under water, with little oxygen, body fat can turn into a soap-like wax called adipocere. One study kept three bodies under water for over three months to follow it.</li>
+				<li>Bacteria take the CO₂ off lysine and ornithine and leave cadaverine and putrescine.</li>
+				<li>A tooth can give an age. The card’s equation comes from a 2018 study of 21 lower front teeth, from people 30 to 68 years old.</li>
+				<li>Blood turns acidic after death. In rats and pigs it fell from pH 7.45 to 6.1 in 24 h.</li>
+				<li>When someone is sent to a medical examiner, the paramedics leave their lines in.</li>
+			</ul>
+			<h2>What was simplified</h2>
+			<ul>
+				<li>Lactic acid is only one cause of the falling pH. CO₂, phosphate and acids from bacteria add to it.</li>
+				<li>Getting D-aspartate out of a tooth takes hours of lab work. This analyzer does it in two minutes.</li>
+				<li>The potassium card is for fluid from the eye. Hers is blood, so the card can’t give her a time. The game only uses it to ask how far the number should have moved.</li>
+			</ul>
+			<p class="fine">Sources: <a href="https://doi.org/10.1007/s12024-018-9984-8" target="_blank" rel="noopener">Wochna 2018</a> (the tooth card), <a href="https://doi.org/10.1371/journal.pone.0082011" target="_blank" rel="noopener">Donaldson and Lamont 2013</a> (blood pH), <a href="https://doi.org/10.1111/j.1556-4029.2006.00362.x" target="_blank" rel="noopener">O’Brien and Kuehner 2007</a> (bodies under water), <a href="https://doi.org/10.1038/s41598-019-54730-w" target="_blank" rel="noopener">von der Lühe 2019</a> (adipocere), <a href="https://doi.org/10.3177/jnsv.58.153" target="_blank" rel="noopener">Kojima and Kamio 2012</a> (cadaverine and putrescine), <a href="https://webarchive.library.unt.edu/eot2008/20080916131646/http:/www.metrokc.gov/health/examiner/policy/hospital.htm" target="_blank" rel="noopener">King County Medical Examiner</a> (lines left in place).</p>
+			<details class="fine credits"><summary>Sound credits</summary><p>The voices on the telephone are computer-made (<a href="https://huggingface.co/hexgrad/Kokoro-82M" target="_blank" rel="noopener">Kokoro</a> and <a href="https://github.com/resemble-ai/chatterbox" target="_blank" rel="noopener">Chatterbox</a>), not real people. Every other sound was cut and layered from public-domain (CC0) recordings on <a href="https://freesound.org" target="_blank" rel="noopener">Freesound</a>, 105 of them in the whole game. <a href="sounds/credits.html" target="_blank" rel="noopener">Who recorded them</a>.</p></details>
+		</div>
+		<div class="box" id="end3" hidden>
+			<h2>2:51 a.m. End of round three</h2>
+			<div class="sheetrow"><b>4</b><div>Martin Reyes: carbon monoxide<span>Bands at 539 and 568 nm, and dithionite wouldn’t shift them.</span></div></div>
+			<div class="sheetrow"><b>You</b><div>The same thing, from the office heater<span>Headache at eleven. A man in the hallway at midnight. Footsteps above a building with no upstairs.</span></div></div>
+			<div class="sheetrow"><b>9</b><div>Unknown, found on the beach<span>Still 3.2 mmol/L. The knocking isn’t the gas.</span></div></div>
+			<p class="miss"></p>
+			<p>The footsteps, the man in the hallway and the missing 17 minutes are explained now, and you are standing in clean air. The knocking is not explained. Round four is at 4 a.m., and it is the drawer you have been walking past all night.</p>
+			<div id="creditEnd3"></div>
+			<button id="on4" class="big">Go on to 4 a.m.</button>
+			<button id="again3" class="quiet">Play round three again</button>
+			<h2>What was real</h2>
+			<ul>
+				<li>The two curves on the analyzer are real measurements. Oxygenated hemoglobin absorbs at 541 and 576 nm; with carbon monoxide on the iron both bands move about 8 nm toward the blue, to 539 and 568, and the dip between them moves from 560 to 555. Deoxygenated hemoglobin has one band, at 555.</li>
+				<li>Sodium dithionite takes the oxygen off hemoglobin and leaves carbon monoxide where it is. Laboratories use exactly that to measure carboxyhemoglobin: reduce the sample, and what is left is a two-part mixture of Hb and COHb.</li>
+				<li>Hemoglobin holds CO roughly 230 to 270 times as tightly as O₂. About 245 parts of oxygen to one of carbon monoxide gives you half and half.</li>
+				<li>CO does not only take hemoglobin out of service. It pulls the subunits it has not bound into the high-affinity form, so the oxygen still being carried is held more tightly and the tissue gets less of it.</li>
+				<li>Headache first, then confusion and seeing things that are not there. A 1921 paper describes a family who saw figures and heard footsteps for weeks, until someone found the leaking furnace.</li>
+			</ul>
+			<h2>What was simplified</h2>
+			<ul>
+				<li>The analyzer draws both curves in two seconds. The real measurement needs a diluted, cell-free sample and a scanning spectrophotometer, and CO-oximeters read at a hundred wavelengths at once.</li>
+				<li>Carbon monoxide poisoning is not only carboxyhemoglobin. CO also binds myoglobin and the mitochondria’s own cytochromes, and the damage that shows up days later is thought to come from inflammation and free radicals, not from the blood level.</li>
+				<li>You read your own symptoms and walk out. Someone this far into it is not usually clear-headed enough to work it out.</li>
+			</ul>
+			<p class="fine">Sources: <a href="https://www.ncbi.nlm.nih.gov/books/NBK153687/" target="_blank" rel="noopener">ATSDR Toxicological Profile for Carbon Monoxide</a> and its <a href="https://www.atsdr.cdc.gov/interaction-profiles/media/pdfs/ip12.pdf" target="_blank" rel="noopener">interaction profile</a> (the affinity, and the 245 to 1), <a href="https://doi.org/10.1093/clinchem/37.9.1633" target="_blank" rel="noopener">Zijlstra 1991</a> (hemoglobin absorption spectra), <a href="https://doi.org/10.3109/00365519009087519" target="_blank" rel="noopener">Zwart 1990</a> (the dithionite method), <a href="https://doi.org/10.1164/rccm.201606-1275CI" target="_blank" rel="noopener">Rose 2017</a> (what CO does besides hemoglobin), <a href="https://doi.org/10.1001/jama.1921.02630200020005" target="_blank" rel="noopener">Wilmer 1921</a> (the family who saw figures). The spectra in the game are drawn from Prahl's compilation and from Siggaard-Andersen 1972, both by way of the University of Waterloo's Natural Phenomena Simulation Group.</p>
+			<details class="fine credits"><summary>Sound credits</summary><p>Every sound was cut and layered from public-domain (CC0) recordings on <a href="https://freesound.org" target="_blank" rel="noopener">Freesound</a>, 105 of them in the whole game. <a href="sounds/credits.html" target="_blank" rel="noopener">Who recorded them</a>.</p></details>
+		</div>
+		<div class="box" id="end4" hidden>
+			<h2>4:36 a.m. End of the night</h2>
+			<div class="sheetrow"><b>9</b><div>Not a body<span>Severe accidental hypothermia. Cold, stiff and pulseless, and alive the whole time you were afraid of her.</span></div></div>
+			<div class="sheetrow"><b>You</b><div>You opened the drawer<span>Four nights of knocking, and all she needed was somebody to look at her twice.</span></div></div>
+			<p class="miss"></p>
+			<p>That is the whole night. Drawers 2, 3, 6, 7, 8 and 4 were what they looked like. Drawer 9 never was, and every number in the building had been saying so since a quarter to six.</p>
+			<div id="creditEnd4"></div>
+			<button id="again4" class="big">Play round four again</button>
+			<h2>What was real</h2>
+			<ul>
+				<li>Severe hypothermia looks like death. The European Resuscitation Council&#8217;s stage IV is written down as &#8220;apparent death; vital signs absent&#8221;, classically below 24&#8239;&#176;C &#8212; and some people still have vital signs below that.</li>
+				<li>Rigidity in a hypothermic patient is <em>not</em> a reliable sign of death. Deep cold stiffens living muscle, and it is the sign that fools people most often.</li>
+				<li>A pulse at these temperatures can be too slow and too faint to find. The guidance is to look for a full sixty seconds, not the ten that most people actually spend, and to use a monitor if there is one.</li>
+				<li>Any detectable exhaled CO&#8322; means there are vital signs. For CO&#8322; to reach the mouth it has to be made &#8212; a citric acid cycle still oxidizing pyruvate &#8212; and then carried there by a circulation.</li>
+				<li>Serum potassium is the clock because the Na&#8314;/K&#8314;-ATPase stops. Three Na&#8314; out and two K&#8314; in costs one ATP; when the ATP stops, K&#8314; runs down its gradient and serum potassium climbs. A flat, living 3.2&#8239;mmol/L six hours apart means something is still paying for the pump.</li>
+				<li>In the International Hypothermia Registry, low pH and <em>high</em> serum potassium marked the patients who did not survive. Hers are the other way round.</li>
+				<li>The thanatochemistry card is a real kind of equation, fitted to vitreous potassium. Hand it blood at 3.2&#8239;mmol/L &#8212; the wrong fluid, far below any value it was fitted to &#8212; and it returns a time before the present. Published equations of this kind are built on vitreous potassium of roughly 6 to 14&#8239;mmol/L.</li>
+				<li>Rough handling can tip a severely hypothermic heart into fibrillation. &#8220;Rescue collapse&#8221; is why she is moved gently and flat, and rewarmed somewhere that is not a morgue.</li>
+				<li>Nobody is dead until they are warm and dead. People come back from hypothermic cardiac arrest with good neurological outcomes; in the registry&#8217;s own numbers, 95% of hypothermic patients who still had a circulation survived, and 36% of those in cardiac arrest.</li>
+			</ul>
+			<h2>What was simplified</h2>
+			<ul>
+				<li>The knocking. Someone cold enough to pass for dead is usually unconscious, and would not knock. That one is a ghost story, and it is the only one in the game.</li>
+				<li>Her numbers &#8212; 3.2&#8239;mmol/L and pH 7.2 &#8212; were chosen to be plausible, not taken from a case.</li>
+				<li>Twelve hours in a 4&#8239;&#176;C drawer is more than almost anyone survives. Real cases of this kind are found cold, in the open, and warmed from that moment &#8212; not refrigerated afterwards.</li>
+				<li>A hospital morgue does not keep a capnograph, and nobody would be taking serial potassiums on a body overnight. You have been running a chemistry department all night with one attendant.</li>
+				<li>In life she would have been found at the scene by people with a monitor, and never pronounced. The whole night only happens because the first ten-second check was the one that counted.</li>
+			</ul>
+			<p class="fine">Sources: <a href="https://doi.org/10.3390/ijerph19010501" target="_blank" rel="noopener">Paal 2022</a> (accidental hypothermia: the stages, rigidity, the sixty seconds, exhaled CO&#8322;, rescue collapse), <a href="https://doi.org/10.1016/j.resuscitation.2021.08.016" target="_blank" rel="noopener">Walpoth 2021</a> (the International Hypothermia Registry: survival, and potassium and pH as predictors), <a href="https://doi.org/10.1097/PAF.0b013e31826627d0" target="_blank" rel="noopener">Mihailovic 2012</a> (a vitreous potassium equation, and the range it is fitted to), <a href="https://ojp.gov/ncjrs/virtual-library/abstracts/new-perspective-estimation-postmortem-interval-pmi-based-vitreous-k" target="_blank" rel="noopener">Mu&#241;oz 2001</a> (the card on the wall).</p>
+			<details class="fine credits"><summary>Sound credits</summary><p>The voices on the telephone are computer-made (<a href="https://huggingface.co/hexgrad/Kokoro-82M" target="_blank" rel="noopener">Kokoro</a> and <a href="https://github.com/resemble-ai/chatterbox" target="_blank" rel="noopener">Chatterbox</a>), not real people. Every other sound was cut and layered from public-domain (CC0) recordings on <a href="https://freesound.org" target="_blank" rel="noopener">Freesound</a>, 105 of them in the whole game. <a href="sounds/credits.html" target="_blank" rel="noopener">Who recorded them</a>.</p></details>
+		</div>
+	</div>
+		<div id="credit" hidden>
+			<h2 id="creditHead" hidden>Completion code</h2>
+			<p id="creditText"></p>
+			<form id="creditForm" hidden novalidate>
+				<label for="user">Type your D2L username, the one you sign in with. Not your email.</label>
+				<div class="ask-user"><input id="user" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="64" aria-describedby="userSay"><button class="quiet">Show my code</button></div>
+				<p id="userSay" role="alert" hidden></p>
+			</form>
+			<div id="codeOut" role="status" hidden>
+				<p>Code for <b id="codeUser"></b>:</p>
+				<p id="codeVal"></p>
+				<button type="button" id="copy" class="quiet">Copy username and code</button>
+				<p class="fine">Put your username and this code in the Drawer 9 assignment in D2L. The code only works with your username, and your username isn&#8217;t saved or sent anywhere.</p>
+			</div>
+		</div>
+</section>
+<script type="module" src="./game.js"></script>
+</body>
+</html>

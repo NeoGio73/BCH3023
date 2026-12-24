@@ -335,3 +335,31 @@ What it covers
 - Every topic ends with a short summary and check-yourself questions. Nothing is graded or
   recorded, and the page loads nothing from other sites. It does not give corn oil's make-up or
   the standards' Rf values: those are the students' results.
+
+## Drawer 9
+
+A first-person horror game about the biochemistry of death, in four rounds that make one night
+(about 7, 10, 10 and 10 minutes). The student is the new night attendant at a county morgue. Every
+two hours they read the drawers, and each number says how long someone has been dead; something is
+knocking in the last drawer. Dark and tense, with a few jumps: everyone stays covered, there is no
+gore, there are no demons, and nobody dies while the student plays.
+
+**Play:** https://neogio73.github.io/BCH3023/drawer-9/
+
+| Round | The biochemistry |
+| --- | --- |
+| One, 10 p.m. | Potassium and the Na⁺/K⁺ pump as a clock; rigor mortis, myosin and ATP |
+| Two, midnight | Fats, fatty acids and soap; decarboxylation of lysine; D-aspartate in a tooth; lactate, NAD⁺ and blood pH |
+| Three, 2 a.m. | Hemoglobin's absorption spectrum, with O₂ and with carbon monoxide |
+| Four, 4 a.m. | The Na⁺/K⁺ pump again, exhaled CO₂ and the citric acid cycle, and severe hypothermia |
+
+- 23 questions in all. A wrong answer is explained, and the student tries again.
+- Finishing all four rounds gives a completion code for 8 points of extra credit, made from the
+  student's D2L username. Nothing the student does is sent anywhere.
+- Lights-on mode (brighter, no jumps), reduced motion, four graphics levels, and captions for the
+  sounds that matter. It runs on a computer or a phone.
+- Each round ends with a card that says what was real, what was simplified, and the sources.
+
+The story (it gives the ending away), the controls, the options and the files:
+[drawer-9/README.md](drawer-9/README.md). The sound is cut from public-domain (CC0) recordings,
+listed in [drawer-9/sounds/CREDITS.md](drawer-9/sounds/CREDITS.md).
