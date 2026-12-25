@@ -207,7 +207,7 @@ export function buildBay( k ) {
 	// a painted line along the dock, and the drop to the yard
 	block( B.x1 - 0.30, B.x1, 0, 0.004, B.z0, B.z1, M.yellow, 1, { cast: false } ); block( B.x1, B.x1 + 0.16, - DOCK, 0, B.z0 - 0.2, B.z1 + 0.2, M.conc, 1.6 );
 	for ( const z of [ 0.35, 1.25, 3.55, 4.45 ] ) round( 0.17, 0.30, 0.22, 0.03, M.rubber, B.x1 + 0.10, - 0.42, z ); // bumpers
-	block( B.x0 - 0.2, B.x1 + 0.16, - DOCK - 0.12, - DOCK, B.x0, B.z1 + 6, M.conc, 3.0, { cast: false } ); // the yard, far enough to vanish in the fog
+	block( B.x1 + 0.16, B.x1 + 11, - DOCK - 0.12, - DOCK, B.z0 - 6, B.z1 + 6, M.conc, 3.0, { cast: false } ); // the yard, far enough to vanish in the fog
 	{ const n = add( new THREE.PlaneGeometry( 40, 14 ), M.night, B.x1 + 11, 4, 2.2, { cast: false } ); n.rotation.y = - Math.PI / 2; n.receiveShadow = false; n.renderOrder = 1; }
 
 	// steps down to the yard, and a rail

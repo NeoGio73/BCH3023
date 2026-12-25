@@ -46,7 +46,7 @@ Five questions.
 
 | Step | In the game | The biochemistry |
 | --- | --- | --- |
-| 1 | A fourth reading from drawer 9: 3.2 mmol/L | A level that hasn't moved in six hours means something is still paying for the Na⁺/K⁺ pump: 3 Na⁺ out and 2 K⁺ in for each ATP |
+| 1 | A third reading from drawer 9: 3.2 mmol/L | A level that hasn't moved in ten hours means something is still paying for the Na⁺/K⁺ pump: 3 Na⁺ out and 2 K⁺ in for each ATP |
 | 2 | The card turns 3.2 mmol/L into −1.0 hours | An equation fitted to one fluid and one range gives nonsense outside them |
 | 3 | A CO₂ monitor at her mouth, counted for a full 60 seconds: two small breaths | Exhaled CO₂ has to be made, by a citric acid cycle that is still running, and carried there by a circulation |
 | 4 | A call to the pathologist | Severe accidental hypothermia looks like death: cold, stiff, no pulse that anyone can find |

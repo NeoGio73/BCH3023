@@ -258,7 +258,7 @@ export const JOINTS = [ { id: 'jaw', name: 'Jaw', r: 'Loose' }, { id: 'elbow', n
 // afraid of since ten o'clock. None of the three signs is evidence in a cold
 // room, and three of her numbers only make sense if she is still running.
 
-export const PRINT9 = { 9: [ 'ANALYZER 2', 'DRAWER 9   UNKNOWN', 'BLOOD', '', 'K+        3.2 mmol/L', '', 'PMI = 2.58 x [K+] - 9.30', '    = 8.26 - 9.30', '    = -1.0 h' ] };
+export const PRINT9 = { 9: [ 'ANALYZER 2', 'DRAWER 9   UNKNOWN', 'BLOOD', '', 'K+        3.2 mmol/L', 'pH        7.20', 'PMI = 2.58 x [K+] - 9.30', '    = 8.26 - 9.30', '    = -1.0 h' ] };
 export const RANGE = [ 6.11, 14.46 ];   // mmol/L, the vitreous potassium these equations are built on
 
 const sign = ( a, b, c ) => `<tr><th scope="row">${ a }</th><td>${ b }</td><td>${ c }</td></tr>`;
@@ -267,17 +267,17 @@ export const signs = `<table class="signs"><caption>What the cold room does to t
 Object.assign( Q, {
 
 	k9: {
-		head: 'Drawer 9: the potassium that will not move', q: 'Four readings now — 5:45 p.m., 12:45 a.m., 2:50 a.m., and this one. 3.2 mmol/L every time. In a body, serum K⁺ climbs, which is the whole reason the card on the wall works. What does a flat 3.2 tell you?',
+		head: 'Drawer 9: the potassium that will not move', q: 'Three readings now — 5:45 p.m., 12:45 a.m., and this one. 3.2 mmol/L every time. In a body, serum K⁺ climbs, which is the whole reason the card on the wall works. What does a flat 3.2 tell you?',
 		hint: 'The gradient is not free. Ask what has to keep running for K⁺ to stay inside her cells.',
 		options: [
 			{ t: 'Her Na⁺/K⁺-ATPase is still running, so something in her is still making ATP', ok: 'Yes. Three Na⁺ out, two K⁺ in, one ATP — and the gradient only holds while that pump is paid for. Mr. Dunn stopped paying at lunchtime.' },
 			{ t: 'The cold has stopped her chemistry, so nothing is leaking', no: 'Cold slows the leak. It doesn’t hold the gradient — only the pump does. And drawer 8 is in the same cold air, climbing.' },
-			{ t: 'The meter is wrong, and four readings is four chances to be wrong', no: 'It read 7.5 for Mr. Dunn an hour ago, on the same cartridge. The meter is fine.' },
+			{ t: 'The meter is wrong, and three readings is three chances to be wrong', no: 'It read 7.5 for Mr. Dunn at ten o’clock, on the same cartridge. The meter is fine.' },
 			{ t: 'She has been dead long enough for the potassium to level off', no: 'It levels off high, somewhere past 15 or 20 mmol/L, not at a living 3.2.' }
 		]
 	},
 
-	card: {
+	future: {
 		head: 'The card on the wall: a number from the future', get slip() { return `<pre class="print">${ PRINT9[ 9 ].join( '\n' ) }</pre>`; },
 		q: 'The analyzer has run her blood against the card on the wall and printed −1.0 h. Taken at face value, she dies an hour from now. What has actually gone wrong?',
 		hint: 'Two things: what the card was built from, and how far outside it 3.2 sits.',

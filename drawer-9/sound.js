@@ -23,7 +23,7 @@ export class Morgue {
 	// fetch and decode them all while the title is up. A sound that won't load is skipped: the captions still carry the story
 	load( progress = () => {} ) {
 
-		const O = window.OfflineAudioContext || window.webkitOfflineAudioContext; if ( ! O ) return { 1: Promise.resolve(), 2: Promise.resolve(), 3: Promise.resolve() }; if ( this.loading ) return this.loading; const c = new O( 2, 1, 48000 ), n = { 1: 0, 2: 0, 3: 0 };
+		const O = window.OfflineAudioContext || window.webkitOfflineAudioContext; if ( ! O ) return { 1: Promise.resolve(), 2: Promise.resolve(), 3: Promise.resolve(), 4: Promise.resolve() }; if ( this.loading ) return this.loading; const c = new O( 2, 1, 48000 ), n = { 1: 0, 2: 0, 3: 0, 4: 0 };
 		const one = async ( f, set, tries = 2 ) => {
 
 			try { const r = await fetch( new URL( `sounds/${ f }.mp3`, import.meta.url ) ); if ( ! r.ok ) throw new Error( r.status ); const a = await r.arrayBuffer(); this.buf[ f ] = await new Promise( ( ok, no ) => { c.decodeAudioData( a, ok, no ); } ); progress( ++ n[ set ] / FILES[ set ].length, set ); }

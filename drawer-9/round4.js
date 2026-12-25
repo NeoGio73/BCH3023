@@ -30,7 +30,7 @@ export async function round4( A ) {
 	// ================================================================ 4 a.m.
 	G.quiet = true; clock( 960 ); W.prints.visible = true;
 	W.page.title = 'Round 4 · 4 a.m.'; W.page.foot = 'nothing left to do   —R.';
-	W.page.list = [ [ 9, 'Unknown' ] ]; Object.assign( W.rows, { 9: '3.2, three times' } ); W.log(); W.office.board( { 9: '3.2 ×3' } );
+	W.page.list = [ [ 9, 'Unknown' ] ]; Object.assign( W.rows, { 9: '3.2, twice' } ); W.log(); W.office.board( { 9: '3.2 ×2' } );
 	for ( const i of [ 4, 6, 7, 8 ] ) W.setDrawer( i, 0, 0 );
 	W.drawers[ 9 ].tray.vial.visible = true; W.unroll( 1 ); W.gurney.position.set( 3.25, 0, 4.62 );
 	EX.show( [ 'DRAWER 4', 'FILED' ] ); EX.feed( 0 ); CAP.visible = false; CAP.clear();
@@ -48,7 +48,7 @@ export async function round4( A ) {
 	// the knock, from under his hand
 	if ( ! soft() ) { snd.play( 'knock_near', { p: D9, g: 2, wet: 0.9 } ); snd.play( 'dread', { delay: 0.04, g: - 4, wet: 0 } ); snd.duck( 0.15, 3 ); jolt( 1, 0.62 ); } else snd.play( 'knock_near', { p: D9, g: - 8, wet: 0.9 } );
 	await wait( 0.9 ); say( '[under your hand]', 2.4 ); await wait( 2.6 );
-	say( 'Four nights I’ve told myself that’s the pipes.', 3.8 ); await wait( 3.8 );
+	say( 'All night I’ve told myself that’s the pipes.', 3.8 ); await wait( 3.8 );
 	say( 'The pipes don’t do it twice, in the same place, when you’re touching it.', 5.0 ); await wait( 4.8 );
 	{ const y = W.mine.position.y; await tween( 0.6, k => { W.mine.position.y = y - 0.62 * k; } ); W.reach( false ); }
 	G.quiet = false;
@@ -66,7 +66,7 @@ export async function round4( A ) {
 	look( [ 8.97, 0.82, 1.24 ], 3 ); snd.play( 'load', { p: V3( 8.97, 0.82, 1.24 ), g: - 6 } ); await wait( 0.8 );
 	await meter( 'UNKNOWN.   DRAWER 9', 3.2 ); clock( 964 ); await wait( 1.0 );
 	hold( [ 8.62, 0.92, 0.7 ], - 0.5 ); await ask( Q.k9 ); $( 'meter' ).hidden = true;
-	W.rows[ 9 ] = '3.2, four times'; W.log(); W.office.board( { 9: '3.2 ×4' } );
+	W.rows[ 9 ] = '3.2, three times'; W.log(); W.office.board( { 9: '3.2 ×3' } );
 
 	// the three signs, one at a time, and none of them worth anything
 	look( HER, 1.5 ); await wait( 0.8 ); say( 'So I check her the way anybody would.', 3.2 ); await wait( 3.2 );
@@ -87,7 +87,7 @@ export async function round4( A ) {
 	await print( PRINT9[ 9 ], 0.70 ); G.zoom = 1.25; await wait( 1.4 );
 	say( 'Minus one hour.', 2.4 ); await wait( 2.6 ); jolt( 0.5 );
 	say( 'By the card on my own wall, she dies at five o’clock this morning.', 4.8 ); await wait( 4.6 ); G.zoom = 1;
-	hold( EX.slip, 0.5 ); await ask( Q.card );
+	hold( EX.slip, 0.5 ); await ask( Q.future );
 
 	// the crash cart in the corner
 	look( [ 6.42, 1.10, 8.90 ], 1.8 ); await wait( 1.0 ); say( 'There’s a monitor on the cart that nobody has switched on in two years.', 5.0 ); await wait( 4.8 );
@@ -137,12 +137,12 @@ export async function round4( A ) {
 	G.quiet = true; await line( 'k1', 'County pathology. Keene.' ); await wait( 0.5 );
 	say( 'I tell him. All of it, in the wrong order, too fast.', 4.2 ); await wait( 4.2 );
 	await line( 'k2', 'Drawer nine was pronounced at the scene at four o’clock yesterday afternoon. What exactly are you telling me?' ); await wait( 0.6 );
-	await line( 'k3', 'She’s cold, she’s stiff, and she has no pulse. Those are the three signs. You’ve worked in that building long enough to know them.' ); await wait( 0.8 );
+	await line( 'k3', 'She’s cold, she’s stiff, and she has no pulse. Those are the three signs. They are the first thing anybody learns in that building.' ); await wait( 0.8 );
 	await ask( Q.signs );
 	await wait( 0.6 ); await line( 'k4', 'Say the potassium again.' ); await wait( 0.5 );
-	say( 'Three point two. At a quarter to six, at a quarter to one, at ten to three, and ten minutes ago.', 6.0 ); await wait( 5.8 );
-	await line( 'k5', 'Three point two. Four times, over six hours. All right. Go on.' ); await wait( 0.6 );
-	say( 'Her pH is 7.2. Mr. Okafor, four drawers down, is at 6.2.', 4.6 ); await wait( 4.4 );
+	say( 'Three point two. At a quarter to six, at a quarter to one, and ten minutes ago.', 6.0 ); await wait( 5.8 );
+	await line( 'k5', 'Three point two. Three times, over ten hours. All right. Go on.' ); await wait( 0.6 );
+	say( 'Her pH is 7.2. Mr. Okafor, in the next drawer, is at 6.2.', 4.6 ); await wait( 4.4 );
 	say( 'Nothing in her is piling up the way it piles up in a body.', 4.2 ); await wait( 4.0 );
 	await line( 'k6', 'Is her chest moving?' ); await wait( 0.5 );
 	say( 'I don’t know. I didn’t watch her chest. I watched a number.', 4.6 ); await wait( 4.4 );
@@ -179,7 +179,7 @@ export async function round4( A ) {
 	snd.play( 'cloth', { p: V3( 8.98, 0.84, 0.96 ), g: - 2, wet: 0.4 } ); jolt( 0.8, 0.2 ); await wait( 1.0 );
 	say( 'her hand closes on mine.', 3.0 ); await wait( 3.4 );
 	say( 'Not a knock. She hasn’t got a knock left in her.', 4.2 ); await wait( 4.2 );
-	await wait( 0.8 ); say( 'Four nights, and all she ever wanted was for somebody to open the drawer.', 5.6 ); await wait( 5.4 );
+	await wait( 0.8 ); say( 'All night, and all she ever wanted was for somebody to open the drawer.', 5.6 ); await wait( 5.4 );
 	G.zoom = 1; P.off.y = 0; clock( 996 );
 
 	$( 'deck' ).hidden = true; G.black = G.blackTo = 1; $( 'black' ).style.opacity = 1; $( 'caption' ).classList.remove( 'on' );
