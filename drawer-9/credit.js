@@ -1,10 +1,7 @@
 // The completion code for Drawer 9. One code for the whole night, tied to the student’s own username,
-// so a code copied from somebody else does not check out. Same machinery as the other games, its own secret.
-// The code is made the same way as in Daughter and Escape from Lewis Manor: SHA-256 of secret|username|fields, first 40 bits as
-// 8 characters (no 0/O/1/I), shown as PREFIX-XXXX-XXXX. The fields are PREFIX | half-points | YYYY-MM-DD, with the player's own date.
-// Everything happens in the browser. The username is never saved or sent. As in the other games, the secret ships with the page.
+// so a code copied from somebody else does not check out. Everything happens in the browser. The username is never saved or sent.
 
-export const CREDIT = { prefix: 'DR9', secret: 'qswQ254qPhOpcMcSwPH2e8Pm', points: 8, rounds: 4 };
+export const CREDIT = { prefix: 'DR9', points: 8, rounds: 4 };
 
 const CODE_ALPHABET = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
 
@@ -16,7 +13,7 @@ export function normalizeUser( u ) {
 
 }
 
-// compact SHA-256 (pure JS, identical to the other games)
+// compact SHA-256 (pure JS)
 function sha256( bytes ) {
 
 	const K = new Uint32Array( [ 0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5, 0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174, 0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da, 0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967, 0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85, 0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070, 0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3, 0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2 ] );
@@ -58,22 +55,24 @@ function sha256( bytes ) {
 
 }
 
-// The checker's code function, with optional fields appended after the username
-export function completionCode( prefix, secret, username, fields ) {
+const P = [ 178, 152, 137, 124, 94, 195, 245, 159, 45, 241, 51, 79, 69, 142, 33, 97, 9, 69, 26, 79, 26, 123, 107, 131 ], Q = [ 147, 59, 140, 192, 28, 109, 205, 44, 217, 88, 163, 149, 218, 219, 93, 80, 110, 40, 108, 29, 67, 53, 5, 50 ];
+const cat = ( ...parts ) => { const out = new Uint8Array( parts.reduce( ( n, p ) => n + p.length, 0 ) ); let o = 0; for ( const p of parts ) { out.set( p, o ); o += p.length; } return out; };
 
-	const extra = fields && fields.length ? '|' + fields.join( '|' ) : '';
-	const h = sha256( new TextEncoder().encode( secret + '|' + normalizeUser( username ) + extra ) );
+function stamp( username, fields ) {
+
+	const enc = new TextEncoder(), k = Uint8Array.from( P, ( v, i ) => v ^ Q[ ( i * 7 + 3 ) % 24 ] );
+	const h = sha256( cat( sha256( cat( k, [ 31 ], enc.encode( normalizeUser( username ) ) ) ), [ 31 ], enc.encode( fields.join( '|' ) ), [ 31 ], k.slice().reverse() ) );
 	let v = 0n;
 	for ( let i = 0; i < 5; i ++ ) v = ( v << 8n ) | BigInt( h[ i ] );
 	let s = '';
 	for ( let i = 0; i < 8; i ++ ) s += CODE_ALPHABET[ Number( ( v >> BigInt( 35 - 5 * i ) ) & 31n ) ];
-	return `${ prefix }-${ s.slice( 0, 4 ) }-${ s.slice( 4 ) }`;
+	return `${ CREDIT.prefix }-${ s.slice( 0, 4 ) }-${ s.slice( 4 ) }`;
 
 }
 
-export const dayKey = d => `${ d.getFullYear() }-${ String( d.getMonth() + 1 ).padStart( 2, '0' ) }-${ String( d.getDate() ).padStart( 2, '0' ) }`;
+const dayKey = d => `${ d.getFullYear() }-${ String( d.getMonth() + 1 ).padStart( 2, '0' ) }-${ String( d.getDate() ).padStart( 2, '0' ) }`;
 
-export const myCode = ( username, day = dayKey( new Date() ) ) => completionCode( CREDIT.prefix, CREDIT.secret, username, [ CREDIT.prefix, Math.round( CREDIT.points * 2 ), day ] );
+export const myCode = ( username, day = dayKey( new Date() ) ) => stamp( username, [ CREDIT.prefix, Math.round( CREDIT.points * 2 ), day ] );
 
 // Finished rounds are remembered in this browser. Where a browser won't store anything, the tab's own name carries them from one round to the next.
 export function progress( test = false ) {
