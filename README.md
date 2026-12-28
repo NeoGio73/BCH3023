@@ -363,3 +363,11 @@ gore, there are no demons, and nobody dies while the student plays.
 The story (it gives the ending away), the controls, the options and the files:
 [drawer-9/README.md](drawer-9/README.md). The sound is cut from public-domain (CC0) recordings,
 listed in [drawer-9/sounds/CREDITS.md](drawer-9/sounds/CREDITS.md).
+
+## License
+
+Code and content in this repository are released under the [MIT License](LICENSE), with these exceptions:
+
+- Third-party assets keep their own licenses; they are redistributed here only as part of the built labs and games. These are the models credited under each lab above (Mixall's "Laboratories - Big Pack" and Kronnect's Liquid Volume Pro from the Unity Asset Store, BlendKit models under its royalty-free license, and the fume hood "Dm3-004-08" by foxart3d under CC BY 4.0), along with the Unity engine's own files in each `Build` folder; the copy of three.js in `drawer-9/lib/three/` (MIT License, with its license file beside it); and the 105 recordings behind Drawer 9's sound, which are in the public domain (CC0) and are listed in [drawer-9/sounds/CREDITS.md](drawer-9/sounds/CREDITS.md).
+- The protein structure files in `ubiquitous-yet-hard-to-see/structures/` and `molecular-modeling/unknowns/` come from the RCSB Protein Data Bank and, for one model, from the AlphaFold Protein Structure Database ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). They keep the terms of those sources.
+- Data values belong to their cited sources and keep their terms, including the published values and equations that Drawer 9 lists on its end screens. The MIT License covers the code and text written for these pages.
