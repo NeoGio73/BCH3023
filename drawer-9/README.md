@@ -112,4 +112,4 @@ Every sound but the meter's beep is a recording, cut and layered from 105 field 
 | `sound.js`, `sounds/` | The sound engine, 164 sound files, and the credits as `CREDITS.md` and `credits.html` |
 | `credit.js` | Which rounds are finished, and the completion code |
 
-There is no build step: edit a file and reload. The page loads [three.js](https://threejs.org) 0.187.0 (MIT license) from jsDelivr, so playing needs an internet connection. To try it on your own computer, serve the folder with a small web server, because browsers will not load the scripts from a double-clicked file.
+There is no build step: edit a file and reload. The game carries its own copy of [three.js](https://threejs.org) 0.187.0 in `lib/three/`, with its MIT license beside it, so nothing is loaded from a code server. The lettering comes from Google Fonts, and the game falls back to built-in fonts without it. To try it on your own computer, serve the folder with a small web server, because browsers will not load the scripts from a double-clicked file.
