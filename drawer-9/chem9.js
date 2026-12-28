@@ -162,8 +162,8 @@ Object.assign( Q, {
 // Real molar absorptivities, 500-620 nm in 5 nm steps, cm-1/M.
 // HbO2 and Hb: Prahl's compilation (Gratzer and Kollias) by way of the University of Waterloo NPSG.
 // HbCO: Siggaard-Andersen 1972, the same way, per heme, so it is multiplied by 4 to match the others.
-// Where the curves peak: HbO2 541 and 576 nm, HbCO 539 and 568, Hb one band at 555. That eight-nanometre
-// shift is the whole of drawer 4's reading, and it is in the real numbers, not drawn by hand.
+// Where the curves peak: HbO2 541 and 576 nm, HbCO 539 and 568, Hb one band at 555. That shift, 2 nm in the
+// first band and 8 nm in the second, is the whole of drawer 4's reading, and it is in the real numbers, not drawn by hand.
 const VIS = {
 	o2: [ 20930, 20185, 20040, 20715, 24200, 30885, 39960, 48335, 53240, 50985, 43020, 35650, 32610, 35210, 44500, 54425, 50100, 30620, 14400, 6682, 3200, 1959, 1506, 1167, 942 ],
 	co: [ 19938, 20839, 22350, 25669, 31356, 39284, 47060, 52221, 53092, 50352, 45704, 43320, 46563, 52549, 54693, 44402, 30246, 17480, 10283, 6161, 3995, 2858, 2123, 1643, 1324 ],
@@ -197,11 +197,11 @@ export const CO = { M: 245, pO2: 100, air: 760 }; // the Haldane constant, alveo
 Object.assign( Q, {
 
 	bands: {
-		head: 'Drawer 4: two bands in the wrong place', q: 'Oxygenated blood absorbs at 541 nm and 576 nm. His bands are at 539 nm and 568 nm, and they were in the same place an hour ago. What is sitting on the iron?',
-		hint: 'Every one of these is the same heme iron with something different bound to it. Only one of them moves both bands a few nanometres and then stays put.', get slip() { return `<div class="spec">${ visible( { sample: 'co', control: 'o2', mark: [ 539, 568 ] } ) }</div>`; },
+		head: 'Drawer 4: two bands in the wrong place', q: 'Oxygenated blood absorbs at 541 nm and 576 nm. His bands are at 539 nm and 568 nm. What is sitting on the iron?',
+		hint: 'Every one of these is the same heme iron with something different bound to it. Only one of them leaves two bands and moves them both a few nanometres toward the blue.', get slip() { return `<div class="spec">${ visible( { sample: 'co', control: 'o2', mark: [ 539, 568 ] } ) }</div>`; },
 		options: [
 			{ t: 'Oxygen, more of it than usual', no: 'More of the same thing would make the bands taller, not move them. These have shifted toward the blue.' },
-			{ t: 'Carbon monoxide', ok: 'Right. Carboxyhemoglobin. Both bands move about 8 nm toward the blue, and the dip between them moves from 560 nm to 555 nm. It is the same colour of red as fresh arterial blood, which is why he looks that way.' },
+			{ t: 'Carbon monoxide', ok: 'Right. Carboxyhemoglobin. The bands move toward the blue, the first by 2 nm and the second by 8 nm, and the dip between them moves from 560 nm to 555 nm. It is the same colour of red as fresh arterial blood, which is why he looks that way.' },
 			{ t: 'Nothing. It is deoxygenated', no: 'Deoxyhemoglobin has one broad band, at 555 nm, not two.' },
 			{ t: 'Iron in the Fe³⁺ form, as methemoglobin', no: 'Methemoglobin has a band out at 630 nm, where this sample has almost nothing.' }
 		]
@@ -267,12 +267,12 @@ export const signs = `<table class="signs"><caption>What the cold room does to t
 Object.assign( Q, {
 
 	k9: {
-		head: 'Drawer 9: the potassium that will not move', q: 'Three readings now — 5:45 p.m., 12:45 a.m., and this one. 3.2 mmol/L every time. In a body, serum K⁺ climbs, which is the whole reason the card on the wall works. What does a flat 3.2 tell you?',
+		head: 'Drawer 9: the potassium that will not move', q: 'Three readings now — 5:45 p.m., 12:45 a.m., and this one. 3.2 mmol/L every time. In a body, K⁺ leaks out of the cells and the level climbs, which is the whole reason a card like the one on the wall works. What does a flat 3.2 tell you?',
 		hint: 'The gradient is not free. Ask what has to keep running for K⁺ to stay inside her cells.',
 		options: [
-			{ t: 'Her Na⁺/K⁺-ATPase is still running, so something in her is still making ATP', ok: 'Yes. Three Na⁺ out, two K⁺ in, one ATP — and the gradient only holds while that pump is paid for. Mr. Dunn stopped paying at lunchtime.' },
 			{ t: 'The cold has stopped her chemistry, so nothing is leaking', no: 'Cold slows the leak. It doesn’t hold the gradient — only the pump does. And drawer 8 is in the same cold air, climbing.' },
 			{ t: 'The meter is wrong, and three readings is three chances to be wrong', no: 'It read 7.5 for Mr. Dunn at ten o’clock, on the same cartridge. The meter is fine.' },
+			{ t: 'Her Na⁺/K⁺-ATPase is still running, so something in her is still making ATP', ok: 'Yes. Three Na⁺ out, two K⁺ in, one ATP — and the gradient only holds while that pump is paid for. Mr. Dunn stopped paying at lunchtime.' },
 			{ t: 'She has been dead long enough for the potassium to level off', no: 'It levels off high, somewhere past 15 or 20 mmol/L, not at a living 3.2.' }
 		]
 	},
@@ -282,8 +282,8 @@ Object.assign( Q, {
 		q: 'The analyzer has run her blood against the card on the wall and printed −1.0 h. Taken at face value, she dies an hour from now. What has actually gone wrong?',
 		hint: 'Two things: what the card was built from, and how far outside it 3.2 sits.',
 		options: [
-			{ t: 'The card is built on vitreous potassium from about 6 to 14 mmol/L, and 3.2 mmol/L in blood is outside it twice over, so −1.0 h is an extrapolation, not a measurement', ok: 'Right. The matrix is wrong and the value is below every point the line was fitted to. A negative time isn’t a time at all — it’s the equation telling you it was never meant for this number.', show: eq( 'Postmortem interval equals 2.58 hour liters per millimole times 3.2 millimoles per liter, minus 9.30 hours, which is 8.26 hours minus 9.30 hours, equals minus 1.0 hours.', `${ unit( `2.58 h·${ cut( 'L' ) }`, cut( 'mmol' ) ) }<i>×</i>${ unit( `3.2 ${ cut( 'mmol' ) }`, cut( 'L' ) ) }<i>=</i><b>8.26 h</b>` ) + eq( '', '<b>8.26 h − 9.30 h = −1.0 h</b>' ) },
 			{ t: 'Take the size of it and ignore the sign: she died 1.0 hour ago', no: 'An equation that returns a negative number is not asking to have the sign thrown away. It’s telling you the input is off the end of its line.' },
+			{ t: 'Cards like this one are built on vitreous potassium of roughly 6 to 14 mmol/L, and 3.2 mmol/L in blood is outside that twice over, so −1.0 h is an extrapolation, not a measurement', ok: 'Right. The matrix is wrong and the value is below every point the line was fitted to. A negative time isn’t a time at all — it’s the equation telling you it was never meant for this number.', show: eq( 'Postmortem interval equals 2.58 hour liters per millimole times 3.2 millimoles per liter, minus 9.30 hours, which is 8.26 hours minus 9.30 hours, equals minus 1.0 hours.', `${ unit( `2.58 h·${ cut( 'L' ) }`, cut( 'mmol' ) ) }<i>×</i>${ unit( `3.2 ${ cut( 'mmol' ) }`, cut( 'L' ) ) }<i>=</i><b>8.26 h</b>` ) + eq( '', '<b>8.26 h − 9.30 h = −1.0 h</b>' ) },
 			{ t: 'The cold room has slowed her potassium, so the card reads an hour short', no: 'An hour short of what? The card doesn’t go below zero by being slowed. It goes below zero by being handed a potassium no dead person has.' },
 			{ t: 'Blood and vitreous humour sit at the same potassium, so the number stands', no: 'They don’t, and they move differently after death. The vitreous is why these equations work at all.' }
 		]
@@ -294,10 +294,10 @@ Object.assign( Q, {
 		q: 'You hold the capnograph at her mouth and count a full minute, the way the book says, not ten seconds. Twice in that minute the trace lifts and falls. 4 mmHg, then 4 mmHg. Where is that CO₂ coming from?',
 		hint: 'For CO₂ to reach her mouth it has to be made somewhere and then carried there.',
 		options: [
-			{ t: 'A citric acid cycle still turning somewhere in her, and enough circulation to carry the CO₂ to her lungs', ok: 'Yes. Twice, evenly spaced, is not a leak. Something is oxidizing pyruvate and something is moving the product.' },
 			{ t: 'Carbonic anhydrase letting go of CO₂ already dissolved in her blood', no: 'That empties once and stops. It doesn’t come back a measured half-minute later, and it needs a circulation to reach her lungs anyway.' },
 			{ t: 'Gas from the gut, which any body makes', no: 'Gut gas doesn’t arrive on a rhythm, and it isn’t mostly CO₂.' },
-			{ t: 'Cold air moving over the sensor as the fan cycles', no: 'The fan runs the whole minute. These came twice, thirty seconds apart, from her mouth.' }
+			{ t: 'Cold air moving over the sensor as the fan cycles', no: 'The fan runs the whole minute. These came twice, thirty seconds apart, from her mouth.' },
+			{ t: 'A citric acid cycle still turning somewhere in her, and enough circulation to carry the CO₂ to her lungs', ok: 'Yes. Twice, evenly spaced, is not a leak. Something is oxidizing pyruvate and something is moving the product.' }
 		]
 	},
 
@@ -317,8 +317,8 @@ Object.assign( Q, {
 		head: 'What you must not do', q: 'The ambulance is eleven minutes out. You have a blanket, a telephone and a door you can close. What is the one thing you must not do?',
 		hint: 'Think about what a cold heart does when it is jolted.',
 		options: [
-			{ t: 'Move her quickly, or roughly, or sit her up', ok: 'Right — rescue collapse. A heart this cold can be tipped into fibrillation by rough handling. Gently, flat, and let them do the rest.' },
 			{ t: 'Put the blanket back over her', no: 'Keep the blanket on her. Stopping any more heat leaving is the one thing you can do here.' },
+			{ t: 'Move her quickly, or roughly, or sit her up', ok: 'Right — rescue collapse. A heart this cold can be tipped into fibrillation by rough handling. Gently, flat, and let them do the rest.' },
 			{ t: 'Telephone before you have finished checking', no: 'Telephone first. Eleven minutes is eleven minutes, and the rewarming she needs isn’t in this building.' },
 			{ t: 'Close the cold-room door', no: 'Close it. Every minute of 4 °C air is working against her.' }
 		]

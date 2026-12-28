@@ -119,10 +119,11 @@ h1 { margin: 0; font: 400 clamp(46px, 7vw, 76px)/.95 var(--type); color: #f1f3ec
 		<p class="sub">Biochemistry, BCH 3023 · Four rounds, one night</p>
 		<div class="box">
 			<p>It’s your first night as the attendant at the county morgue. Every two hours you read the drawers, and each number tells you how long someone has been dead. Then you get to the last one.</p>
-			<p>Dark and tense, with a few jumps. Everyone in the drawers stays covered, there’s no gore, and nobody dies while you play. If you’ve lost someone recently, you may want to skip it.</p>
+			<p>Dark and tense, with a few jumps. Everyone in the drawers stays under a sheet (the most you see is a hand and some wet hair), there’s no gore, and nobody dies while you play. If you’ve lost someone recently, you may want to skip it.</p>
 			<label class="tog"><input type="checkbox" id="oLights"> Lights-on mode: brighter, no jumps</label>
 			<label class="tog"><input type="checkbox" id="oCalm"> Reduced motion: no camera sway</label>
 			<div class="gfx"><span>Graphics</span><div class="tiers" id="tiers" role="group" aria-label="Graphics quality"></div><p id="gfx"></p></div>
+			<div id="creditTitle"></div>
 			<div class="pair"><button id="play" class="big" disabled>Opening up…</button><button id="play2" class="big" disabled>Opening up…</button><button id="play3" class="big" disabled>Opening up…</button><button id="play4" class="big" disabled>Opening up…</button></div>
 			<p class="fine" id="info">Round one is about 7 minutes, round two about 10, round three about 10, and round four about 10. Best with headphones, in the dark. The sounds that matter have captions.</p>
 		</div>
@@ -199,7 +200,7 @@ h1 { margin: 0; font: 400 clamp(46px, 7vw, 76px)/.95 var(--type); color: #f1f3ec
 			<h2>2:51 a.m. End of round three</h2>
 			<div class="sheetrow"><b>4</b><div>Martin Reyes: carbon monoxide<span>Bands at 539 and 568 nm, and dithionite wouldn’t shift them.</span></div></div>
 			<div class="sheetrow"><b>You</b><div>The same thing, from the office heater<span>Headache at eleven. A man in the hallway at midnight. Footsteps above a building with no upstairs.</span></div></div>
-			<div class="sheetrow"><b>9</b><div>Unknown, found on the beach<span>Still 3.2 mmol/L. The knocking isn’t the gas.</span></div></div>
+			<div class="sheetrow"><b>9</b><div>Unknown, found on the beach<span>Still 3.2 mmol/L on the night sheet. The knocking isn’t the gas.</span></div></div>
 			<p class="miss"></p>
 			<p>The footsteps, the man in the hallway and the missing 17 minutes are explained now, and you are standing in clean air. The knocking is not explained. Round four is at 4 a.m., and it is the drawer you have been walking past all night.</p>
 			<div id="creditEnd3"></div>
@@ -207,7 +208,7 @@ h1 { margin: 0; font: 400 clamp(46px, 7vw, 76px)/.95 var(--type); color: #f1f3ec
 			<button id="again3" class="quiet">Play round three again</button>
 			<h2>What was real</h2>
 			<ul>
-				<li>The two curves on the analyzer are real measurements. Oxygenated hemoglobin absorbs at 541 and 576 nm; with carbon monoxide on the iron both bands move about 8 nm toward the blue, to 539 and 568, and the dip between them moves from 560 to 555. Deoxygenated hemoglobin has one band, at 555.</li>
+				<li>The two curves on the analyzer are real measurements. Oxygenated hemoglobin absorbs at 541 and 576 nm; with carbon monoxide on the iron the bands move toward the blue, by 2 nm and 8 nm, to 539 and 568, and the dip between them moves from 560 to 555. Deoxygenated hemoglobin has one band, at 555.</li>
 				<li>Sodium dithionite takes the oxygen off hemoglobin and leaves carbon monoxide where it is. Laboratories use exactly that to measure carboxyhemoglobin: reduce the sample, and what is left is a two-part mixture of Hb and COHb.</li>
 				<li>Hemoglobin holds CO roughly 230 to 270 times as tightly as O₂. About 245 parts of oxygen to one of carbon monoxide gives you half and half.</li>
 				<li>CO does not only take hemoglobin out of service. It pulls the subunits it has not bound into the high-affinity form, so the oxygen still being carried is held more tightly and the tissue gets less of it.</li>
@@ -236,8 +237,8 @@ h1 { margin: 0; font: 400 clamp(46px, 7vw, 76px)/.95 var(--type); color: #f1f3ec
 				<li>Rigidity in a hypothermic patient is <em>not</em> a reliable sign of death. Deep cold stiffens living muscle, and it is the sign that fools people most often.</li>
 				<li>A pulse at these temperatures can be too slow and too faint to find. The guidance is to look for a full sixty seconds, not the ten that most people actually spend, and to use a monitor if there is one.</li>
 				<li>Any detectable exhaled CO&#8322; means there are vital signs. For CO&#8322; to reach the mouth it has to be made &#8212; a citric acid cycle still oxidizing pyruvate &#8212; and then carried there by a circulation.</li>
-				<li>Serum potassium is the clock because the Na&#8314;/K&#8314;-ATPase stops. Three Na&#8314; out and two K&#8314; in costs one ATP; when the ATP stops, K&#8314; runs down its gradient and serum potassium climbs. A flat, living 3.2&#8239;mmol/L ten hours apart means something is still paying for the pump.</li>
-				<li>In the International Hypothermia Registry, low pH and <em>high</em> serum potassium marked the patients who did not survive. Hers are the other way round.</li>
+				<li>Potassium is a clock because the Na&#8314;/K&#8314;-ATPase stops. Three Na&#8314; out and two K&#8314; in costs one ATP; when the ATP stops, K&#8314; runs down its gradient and the potassium outside the cells climbs. A flat, living 3.2&#8239;mmol/L in her blood, ten hours apart, means something is still paying for the pump.</li>
+				<li>In the International Hypothermia Registry, low potassium and low lactate were among the things that went with survival. Her potassium is low.</li>
 				<li>The thanatochemistry card is a real kind of equation, fitted to vitreous potassium. Hand it blood at 3.2&#8239;mmol/L &#8212; the wrong fluid, far below any value it was fitted to &#8212; and it returns a time before the present. Published equations of this kind are built on vitreous potassium of roughly 6 to 14&#8239;mmol/L.</li>
 				<li>Rough handling can tip a severely hypothermic heart into fibrillation. &#8220;Rescue collapse&#8221; is why she is moved gently and flat, and rewarmed somewhere that is not a morgue.</li>
 				<li>Nobody is dead until they are warm and dead. People come back from hypothermic cardiac arrest with good neurological outcomes; in the registry&#8217;s own numbers, 95% of hypothermic patients who still had a circulation survived, and 36% of those in cardiac arrest.</li>

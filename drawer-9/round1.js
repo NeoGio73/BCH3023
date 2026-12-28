@@ -7,6 +7,8 @@ import { DX } from './world.js';
 export async function round1( A ) {
 
 	const { G, P, W, snd, V3, wait, tween, say, goal, clock, walkTo, stand, unstand, act, look, hold, note, ask, joints, meter, windTimer, runOut, tube, soft, sOf, lerp, clamp, TIMER, $ } = A;
+	// a replayed round starts from a clean night sheet
+	for ( const k of Object.keys( W.rows ) ) delete W.rows[ k ]; Object.assign( W.rows, { 2: '', 3: '', 9: '3.2 mmol/L ?' } ); Object.assign( W.page, { title: 'Round 1 · 10 p.m.', foot: 'can’t be right. recheck it   —R.', list: [ [ 2, 'Dunn' ], [ 3, 'Castell' ], [ 9, 'Unknown' ] ] } ); W.log();
 	const S = { door: sOf( 0.90, 5.02 ), in: sOf( 1.22, 3.2 ), timer: sOf( 2.0, 2.82 ), two: sOf( 2.35, 2.81 ), card: sOf( 3.42, 2.8 ), three: sOf( 3.55, 2.8 ), log: sOf( 4.40, 2.78 ), nine: sOf( 8.05, 2.35 ) };
 	const D2 = V3( DX( 2 ), 1.0, 0.1 ), D3 = V3( DX( 3 ), 1.0, 0.1 ), D9 = V3( DX( 9 ), 1.05, 0.08 ), CARD = [ 3.55, 1.50, 3.97 ], LOG = [ 4.42, 1.44, 3.97 ], tray = i => W.drawers[ i ].tray, blackout = ( k, r = 5 ) => { G.blackTo = k; G.blackRate = r; };
 	const pull = async ( i, slow = 1 ) => { // latch, seal, door, tray
@@ -72,7 +74,7 @@ export async function round1( A ) {
 	G.quiet = true; look( LOG ); say( 'One row left. Drawer 9. The day shift wrote 3.2, and a question mark.', 5 ); await wait( 4.2 ); G.pace = 1;
 	look( [ 7.4, 2.4, 0.5 ], 1.6 ); snd.play( 'fridge_stop', { wet: 0.12 } ); await wait( 0.9 ); G.fan = 0; say( '[the refrigeration shuts off]', 3 ); await wait( 3.8 ); say( '', 0 ); await wait( 1.4 );
 	snd.play( 'knock_far', { p: D9, wet: 0.9, g: soft() ? - 9 : 0 } ); if ( ! soft() ) { G.scare = 0.7; G.weak = true; } say( '[one knock, from the far end of the wall]', 3.4 ); look( D9, 3 ); await wait( 3.6 ); say( 'Pipes. Metal moves when it warms up.', 3.6 ); await wait( 2.4 ); clock( 642 ); G.hold = false;
-	G.pace = 0.56; const go = walkTo( S.nine, 'Go to drawer 9' ); look( D9, 1.2 ); await A.until( () => P.base.x > DX( 5 ) + 0.3 ); say( 'Five is empty. It says so on the board.', 3.2 ); await go; G.hold = true; look( [ DX( 9 ), 1.18, 0.08 ] ); await stand( DX( 9 ) + 0.06, 1.18, 2.2 ); G.zoom = 1.12; await wait( 0.6 ); say( 'Unknown. Found on the beach at ten past four this afternoon.', 4.2 ); await wait( 3.6 ); say( 'Everyone else in here goes up. She’s at 3.2.', 3.6 ); await wait( 2.4 ); clock( 645 );
+	G.pace = 0.56; const go = walkTo( S.nine, 'Go to drawer 9' ); look( D9, 1.2 ); await A.until( () => P.base.x > DX( 5 ) + 0.3 ); say( 'Five is empty. It says so on the board.', 3.2 ); await go; G.hold = true; look( [ DX( 9 ), 1.18, 0.08 ] ); await stand( DX( 9 ) + 0.06, 1.18, 2.2 ); G.zoom = 1.12; await wait( 0.6 ); say( 'Unknown. Found on the beach at twenty to four this afternoon.', 4.2 ); await wait( 3.6 ); say( 'Everyone else in here goes up. She’s at 3.2.', 3.6 ); await wait( 2.4 ); clock( 645 );
 
 	// your hand is on the latch when the ticking stops
 	await act( 'Open drawer 9' ); look( [ DX( 9 ) + 0.2, 1.02, 0.1 ], 2 ); snd.play( 'latch_touch', { p: V3( DX( 9 ) + 0.33, 1.0, 0.1 ) } ); await tween( 0.3, k => W.setLatch( 9, 0.16 * k ) ); await wait( 0.3 ); const off = runOut( [ 0, 1, 2, 3 ], 0.80 ); say( '[the ticking stops]', 2.4 ); await off;

@@ -74,7 +74,7 @@ export async function round3( A ) {
 	await walkTo( s( 4.76, 8.06 ), 'Go to the bench' ); await act( 'Turn on the lamp' ); G.hold = true; snd.play( 'lamp_click', { p: V3( 5.4, 1.5, 9.0 ), wet: 0.2 } ); W.lamps.bench.level = 1; G.key = 'exam'; await wait( 0.8 ); clock( 853 );
 
 	// ---- the scan. The control is already in the machine, and his goes in beside it
-	look( [ 5.2, 1.14, 9.08 ] ); snd.play( 'rack', { p: V3( 5.60, 0.95, 8.99 ), wet: 0.15 } ); EX.rack[ 4 ].visible = true; await wait( 0.6 ); say( 'Two tubes. His, and a fresh one off my own finger for a control.', 4.2 ); await wait( 4.0 );
+	look( [ 5.2, 1.14, 9.08 ] ); snd.play( 'rack', { p: V3( 5.60, 0.95, 8.99 ), wet: 0.15 } ); EX.rack[ 4 ].visible = true; await wait( 0.6 ); say( 'Two tubes. His, and the oxygenated control that stays with the machine.', 4.2 ); await wait( 4.0 );
 	await act( 'Load them both' ); await run( [ 'DRAWER 4', 'VISIBLE SCAN', 'RUNNING' ], [ 4, 5 ] ); await wait( 1.0 );
 	await trace( 'REYES, M.   DRAWER 4', 'Visible spectrophotometer', visible( { sample: 'co', control: 'o2', mark: [ 539, 568 ] } ) );
 	await wait( 1.2 ); hold( [ 5.1, 1.16, 9.05 ], 0.55 ); await ask( Q.bands ); $( 'meter' ).hidden = true; clock( 856 );

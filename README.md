@@ -84,7 +84,7 @@ How it works
   samples kept in Part 1. A different browser or computer starts afresh.
 - "Print or save as PDF" on each part gives its report.
 
-Centrifuge model: "Table centrifuge with blood samples" by Steffen, from BlendKit (royalty-free
+Centrifuge model: "Table centrifuge with blood samples" by Steffen, from BlenderKit (royalty-free
 license), adapted. Lab chair: "Laboratories - Big Pack" by Mixall (Unity Asset Store).
 
 ## The Hemoglobin Clinic
@@ -137,7 +137,7 @@ How it works
   PCR product made in Session 1. A different browser or computer starts afresh.
 - "Print the report, or save it as a PDF" at the end of Session 2 gives the report.
 
-Models from BlendKit (royalty-free license): "Microwave Oven" by hd poly, "Disposable Gloves Box"
+Models from BlenderKit (royalty-free license): "Microwave Oven" by hd poly, "Disposable Gloves Box"
 by 3D Addicts, "Paper Towel Dispenser" by Joyble. Lab chair, vortex, balance, power supply and the
 tubes on the shelf: "Laboratories - Big Pack" by Mixall (Unity Asset Store).
 
@@ -198,7 +198,7 @@ How it works
   or computer starts afresh.
 - "Print the report, or save it as a PDF" at the end of each session gives its report.
 
-Keyboard and mouse: "Keyboard and Mouse black" by Demycs (BlendKit, royalty-free license). Lab
+Keyboard and mouse: "Keyboard and Mouse black" by Demycs (BlenderKit, royalty-free license). Lab
 furniture and equipment: "Laboratories - Big Pack" by Mixall (Unity Asset Store). The magnet's
 maker, BROKER, and its name, Pinnacle, are made up.
 
@@ -303,7 +303,7 @@ How it works
 
 Fume hood model: "Dm3-004-08" by foxart3d, used under
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Keyboard and mouse: "Keyboard and Mouse
-black" by Demycs (BlendKit, royalty-free license). Lab furniture and equipment: "Laboratories - Big
+black" by Demycs (BlenderKit, royalty-free license). Lab furniture and equipment: "Laboratories - Big
 Pack" by Mixall (Unity Asset Store). Flasks and beakers: Liquid Volume Pro (Kronnect). The stirring
 hotplate, rotary evaporator and polarimeter are modelled after common instruments, with no maker's
 name; the magnet's maker, BROKER, and the instruments' maker, ThermoFritter, are made up.
@@ -341,7 +341,7 @@ What it covers
 A first-person horror game about the biochemistry of death, in four rounds that make one night
 (about 7, 10, 10 and 10 minutes). The student is the new night attendant at a county morgue. Every
 two hours they read the drawers, and each number says how long someone has been dead; something is
-knocking in the last drawer. Dark and tense, with a few jumps: everyone stays covered, there is no
+knocking in the last drawer. Dark and tense, with a few jumps: everyone stays under a sheet, there is no
 gore, there are no demons, and nobody dies while the student plays.
 
 **Play:** https://neogio73.github.io/BCH3023/drawer-9/
@@ -368,6 +368,7 @@ listed in [drawer-9/sounds/CREDITS.md](drawer-9/sounds/CREDITS.md).
 
 Code and content in this repository are released under the [MIT License](LICENSE), with these exceptions:
 
-- Third-party assets keep their own licenses; they are redistributed here only as part of the built labs and games. These are the models credited under each lab above (Mixall's "Laboratories - Big Pack" and Kronnect's Liquid Volume Pro from the Unity Asset Store, BlendKit models under its royalty-free license, and the fume hood "Dm3-004-08" by foxart3d under CC BY 4.0), along with the Unity engine's own files in each `Build` folder; the copy of three.js in `drawer-9/lib/three/` (MIT License, with its license file beside it); and the 105 recordings behind Drawer 9's sound, which are in the public domain (CC0) and are listed in [drawer-9/sounds/CREDITS.md](drawer-9/sounds/CREDITS.md).
-- The protein structure files in `ubiquitous-yet-hard-to-see/structures/` and `molecular-modeling/unknowns/` come from the RCSB Protein Data Bank and, for one model, from the AlphaFold Protein Structure Database ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). They keep the terms of those sources.
+- Third-party assets keep their own licenses; they are redistributed here only as part of the built labs and games. These are the models credited under each lab above (Mixall's "Laboratories - Big Pack" and Kronnect's Liquid Volume Pro from the Unity Asset Store, BlenderKit models under its royalty-free license, and the fume hood "Dm3-004-08" by foxart3d under CC BY 4.0), along with the Unity engine's own files in each `Build` folder; the copy of three.js in `drawer-9/lib/three/` (MIT License, with its license file beside it); and the 105 recordings behind Drawer 9's sound, which are in the public domain (CC0) and are listed in [drawer-9/sounds/CREDITS.md](drawer-9/sounds/CREDITS.md).
+- The protein structure files in `ubiquitous-yet-hard-to-see/structures/`, `molecular-modeling/unknowns/` and `molecular-modeling/prelab/` come from the RCSB Protein Data Bank and, for one model, from the AlphaFold Protein Structure Database ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). They keep the terms of those sources.
+- Drawer 9's telephone voices are computer-made (Kokoro-82M and Chatterbox-Turbo) and were generated for this game; they are released under the MIT License with the rest.
 - Data values belong to their cited sources and keep their terms, including the published values and equations that Drawer 9 lists on its end screens. The MIT License covers the code and text written for these pages.

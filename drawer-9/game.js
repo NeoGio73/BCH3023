@@ -123,7 +123,7 @@ stage.addEventListener( 'pointermove', e => { if ( ! drag || drag.id !== e.point
 stage.addEventListener( 'pointerup', () => { if ( drag && drag.far < 6 && G.act && ! G.paused ) G.act(); drag = null; } ); stage.addEventListener( 'pointercancel', () => { drag = null; } );
 addEventListener( 'keydown', e => {
 
-	if ( ! G.playing ) return; if ( e.code === 'Escape' ) { pause( ! G.paused ); return; } if ( G.paused ) return;
+	if ( ! G.playing || e.target.id === 'user' ) return; if ( e.code === 'Escape' ) { pause( ! G.paused ); return; } if ( G.paused ) return;
 	if ( G.asking && /^Digit[1-4]$/.test( e.code ) ) { $( 'opt' + e.code[ 5 ] )?.click(); return; }
 	if ( e.code === 'KeyE' && ! e.repeat && G.act ) { G.act(); return; }
 	if ( G.pick && /^Digit[1-2]$/.test( e.code ) ) { G.pick( e.code[ 5 ] - 1 ); return; }
@@ -262,12 +262,12 @@ function reset( n ) {
 function begin( n = 1 ) { snd.start(); snd.level( opt.mute ? 0 : 1, 0.01 ); $( 'title' ).hidden = true; $( 'deck' ).hidden = false; reset( n ); $( 'time' ).hidden = false; $( 'black' ).style.opacity = 1; refresh(); fit(); $( 'view' ).focus( { preventScroll: true } ); ROUNDS[ n ]( A ); }
 function finish() { const n = G.round; G.ended = true; G.ring = null; setWalk( false ); $( 'deck' ).hidden = true; $( 'time' ).hidden = true; document.querySelectorAll( '.miss' ).forEach( e => { e.textContent = G.misses ? `Wrong answers: ${ G.misses }.` : 'No wrong answers.'; } ); store.set( { [ `round${ n }` ]: G.misses } ); saved.finish( n ); for ( const k of [ 1, 2, 3, 4 ] ) $( `end${ k }` ).hidden = k !== n; credit( n ); $( 'end' ).hidden = false; $( 'end' ).scrollTop = 0; $( n === 1 ? 'on2' : n === 2 ? 'on3' : n === 3 ? 'on4' : 'again4' ).focus( { preventScroll: true } ); }
 // ---------------------------------------------------------------- extra credit: four rounds, one code
-function credit( n ) {
+function credit( n ) { // n: the round whose end card it sits on, or 0 for the title screen
 
 	const all = saved.all(), done = saved.done.size, keep = saved.saves ? 'Use the same browser for all four.' : 'This browser isn’t keeping your progress, so finish all four in this tab without closing it.';
-	$( 'creditEnd' + n ).append( $( 'credit' ) ); $( 'credit' ).hidden = false;
+	$( n ? 'creditEnd' + n : 'creditTitle' ).append( $( 'credit' ) ); $( 'credit' ).hidden = false;
 	$( 'creditHead' ).hidden = ! all; $( 'creditForm' ).hidden = ! all; $( 'codeOut' ).hidden = $( 'userSay' ).hidden = true;
-	$( 'creditText' ).textContent = all ? `You have finished all four rounds: ${ CREDIT.points } points of extra credit.` : `That’s ${ done } of 4 rounds. ${ keep }`;
+	$( 'creditText' ).textContent = all ? `You have finished all four rounds: ${ CREDIT.points } points of extra credit.` : `${ n ? 'That’s' : 'You have finished' } ${ done } of 4 rounds. ${ keep }`;
 
 }
 $( 'creditForm' ).onsubmit = e => {
@@ -281,7 +281,7 @@ $( 'user' ).oninput = () => { $( 'codeOut' ).hidden = $( 'userSay' ).hidden = tr
 $( 'copy' ).onclick = async () => { let ok = true; try { await navigator.clipboard.writeText( `${ $( 'codeUser' ).textContent } ${ $( 'codeVal' ).textContent }` ); } catch ( e ) { ok = false; } $( 'copy' ).textContent = ok ? 'Copied' : 'Couldn’t copy — write it down'; };
 
 $( 'play' ).onclick = () => begin( 1 ); $( 'play2' ).onclick = $( 'on2' ).onclick = () => begin( 2 ); $( 'play3' ).onclick = $( 'on3' ).onclick = () => begin( 3 ); $( 'play4' ).onclick = $( 'on4' ).onclick = () => begin( 4 ); $( 'again' ).onclick = () => begin( 1 ); $( 'again2' ).onclick = () => begin( 2 ); $( 'again3' ).onclick = () => begin( 3 ); $( 'again4' ).onclick = () => begin( 4 );
-applyOptions(); route( START[ 1 ] ); clock( 602 ); titleShot(); tick( 0.02 ); fit();
-const ready = ( id, label ) => { $( id ).disabled = false; $( id ).textContent = label; }, fonts = Promise.race( [ Promise.all( [ '40px "Special Elite"', '40px Kalam', '600 40px Oswald' ].map( f => document.fonts.load( f ) ) ).catch( () => {} ), new Promise( r => setTimeout( r, 2500 ) ) ] ), patience = s => new Promise( r => setTimeout( r, s * 1000 ) );
+applyOptions(); route( START[ 1 ] ); clock( 602 ); titleShot(); tick( 0.02 ); fit(); if ( saved.done.size ) credit( 0 ); // the code form, or how far along you are, is on the title too
+const ready = ( id, label ) => { const n = + id.slice( 4 ) || 1; $( id ).disabled = false; $( id ).textContent = label + ( saved.done.has( n ) ? ' · finished ✓' : '' ); }, fonts = Promise.race( [ Promise.all( [ '40px "Special Elite"', '40px Kalam', '600 40px Oswald' ].map( f => document.fonts.load( f ) ) ).catch( () => {} ), new Promise( r => setTimeout( r, 2500 ) ) ] ), patience = s => new Promise( r => setTimeout( r, s * 1000 ) );
 const loaded = snd.load( ( k, set ) => { const b = $( set === 1 ? 'play' : set === 2 ? 'play2' : set === 3 ? 'play3' : 'play4' ); if ( b.disabled ) b.textContent = `Loading the sound, ${ Math.round( k * 100 ) }%`; } );
 fonts.then( () => W.fonts() ); Promise.all( [ Promise.race( [ loaded[ 1 ], patience( 14 ) ] ), fonts ] ).then( () => { ready( 'play', 'Start at 10 p.m.' ); if ( dev ) { window.__u = { G, P, W, tick, begin, A, snd, opt, applyOptions, setTier, fit, reset }; showTier( 'dev' ); } else { requestAnimationFrame( frame ); check(); } return Promise.race( [ loaded[ 2 ], patience( 14 ) ] ); } ).then( () => { ready( 'play2', 'Start at midnight' ); if ( dev ) window.__u.ready2 = true; return Promise.race( [ loaded[ 3 ], patience( 14 ) ] ); } ).then( () => { ready( 'play3', 'Start at 2 a.m.' ); if ( dev ) window.__u.ready3 = true; return Promise.race( [ loaded[ 4 ], patience( 14 ) ] ); } ).then( () => { ready( 'play4', 'Start at 4 a.m.' ); if ( dev ) window.__u.ready4 = true; } );

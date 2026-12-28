@@ -6,7 +6,7 @@ A first-person horror game about the biochemistry of death for BCH 3023, Biochem
 
 It is the student's first night as the attendant at a county morgue. Every two hours they read the drawers, and each number says how long someone has been dead. Something is knocking in the last drawer.
 
-Dark and tense, with a few jumps. Everyone in the drawers stays covered, there is no gore, there are no demons, and nobody dies while the student plays. The title screen says that someone who has lost somebody recently may want to skip it. A wrong answer is explained, the lights sag a little, and the student tries again.
+Dark and tense, with a few jumps. Everyone in the drawers stays under a sheet (the most the student sees is a hand and some wet hair), there is no gore, there are no demons, and nobody dies while the student plays. The title screen says that someone who has lost somebody recently may want to skip it. A wrong answer is explained, the lights sag a little, and the student tries again.
 
 **The rest of this page gives the ending away.** Play it first.
 
@@ -38,7 +38,7 @@ Seven questions, and two telephone calls. The round ends with four things that a
 | Drawer 4 | The analyzer draws two absorption curves. One has its bands at 539 and 568 nm, and sodium dithionite won't shift them | Hemoglobin's spectrum with O₂ and with CO on the iron. Dithionite takes off O₂ and leaves CO |
 | The office | A gas heater, and soot on the wall | CO binds hemoglobin about 245 times as tightly as O₂, and it makes the other subunits hold on to their oxygen |
 | The student | A headache at eleven, a man in the hallway at midnight | The same poisoning. The footsteps, the person in the hallway and the missing 17 minutes were the gas |
-| Drawer 9 | Still 3.2 mmol/L | The knocking isn't the gas |
+| Drawer 9 | Still 3.2 mmol/L on the night sheet (no new reading this round) | The knocking isn't the gas |
 
 Five questions.
 
